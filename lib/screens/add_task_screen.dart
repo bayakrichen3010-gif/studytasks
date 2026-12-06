@@ -2,19 +2,34 @@
 import '../models/task.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key});
+  final Task? task; // null = nouvelle tâche, sinon modification
+
+  const AddTaskScreen({super.key, this.task});
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
 }
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
-  final _titleCtrl = TextEditingController();
-  final _descCtrl = TextEditingController();
-  final _linkCtrl = TextEditingController();
-  Priority _priority = Priority.moyenne;
-  bool _done = false;
+  late final TextEditingController _titleCtrl;
+  late final TextEditingController _descCtrl;
+  late final TextEditingController _linkCtrl;
+  late Priority _priority;
+  late bool _done;
   String? _error;
+
+  bool get _isEditing => widget.task != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final t = widget.task;
+    _titleCtrl = TextEditingController(text: t?.title ?? '');
+    _descCtrl = TextEditingController(text: t?.description ?? '');
+    _linkCtrl = TextEditingController(text: t?.link ?? '');
+    _priority = t?.priority ?? Priority.moyenne;
+    _done = t?.done ?? false;
+  }
 
   @override
   void dispose() {
@@ -44,7 +59,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nouvelle tâche')),
+      appBar: AppBar(
+        title: Text(_isEditing ? 'Modifier la tâche' : 'Nouvelle tâche'),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

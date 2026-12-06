@@ -6,6 +6,7 @@ class TaskCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onDoubleTap;
   final VoidCallback onLongPress;
+  final VoidCallback onEdit;
   final ValueChanged<bool?> onChecked;
 
   const TaskCard({
@@ -14,6 +15,7 @@ class TaskCard extends StatelessWidget {
     required this.onTap,
     required this.onDoubleTap,
     required this.onLongPress,
+    required this.onEdit,
     required this.onChecked,
   });
 
@@ -65,6 +67,11 @@ class TaskCard extends StatelessWidget {
               ),
               Text(task.priority.name.toUpperCase(),
                   style: TextStyle(color: _color, fontSize: 11)),
+              IconButton(
+                icon: const Icon(Icons.edit, size: 20),
+                tooltip: 'Modifier',
+                onPressed: onEdit,
+              ),
             ],
           ),
         ),
