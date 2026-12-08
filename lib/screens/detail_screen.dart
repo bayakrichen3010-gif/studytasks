@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/task.dart';
 
@@ -30,7 +30,7 @@ class DetailScreen extends StatelessWidget {
                 'assets/images/logo.png',
                 height: 180,
                 width: double.infinity,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) =>
                     Container(height: 180, color: Colors.indigo.shade100),
               ),
@@ -40,7 +40,7 @@ class DetailScreen extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 color: Colors.black54,
                 child: Text(
-                  'Priorité : ${task.priority.name}',
+                  'PrioritÃ© : ${task.priority.name}',
                   style: const TextStyle(color: Colors.white),
                 ),
               ),
@@ -55,7 +55,7 @@ class DetailScreen extends StatelessWidget {
                     ? 'Aucune description'
                     : task.description),
                 const SizedBox(height: 8),
-                Text(task.done ? 'Statut : terminée' : 'Statut : à faire'),
+                Text(task.done ? 'Statut : terminÃ©e' : 'Statut : Ã  faire'),
                 const SizedBox(height: 16),
                 if (task.link.isNotEmpty)
                   ElevatedButton.icon(
