@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -102,7 +101,6 @@ class DetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-<<<<<<< HEAD
                 GestureDetector(
                   onLongPress: () => _copyDescription(context),
                   child: Text(task.description.isEmpty
@@ -113,19 +111,9 @@ class DetailScreen extends StatelessWidget {
                 const Text(
                   'Appui long sur la description pour la copier',
                   style: TextStyle(fontSize: 12, color: Colors.grey),
-=======
-                Text(
-                  task.description.isEmpty
-                      ? 'Aucune description'
-                      : task.description,
->>>>>>> 4697d73ab6dd03a9f3d7d828e210c5dc3655834d
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  task.done
-                      ? 'Statut : terminée'
-                      : 'Statut : à faire',
-                ),
+                Text(task.done ? 'Statut : terminée' : 'Statut : à faire'),
                 const SizedBox(height: 16),
                 Row(
                   children: [
