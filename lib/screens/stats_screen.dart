@@ -23,6 +23,7 @@ class StatsScreen extends StatelessWidget {
             Expanded(
               child: GridView.count(
                 crossAxisCount: 2,
+                childAspectRatio: 1.8,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
                 children: [
