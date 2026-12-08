@@ -3,6 +3,7 @@ import '../models/task.dart';
 import '../widgets/task_card.dart';
 import 'add_task_screen.dart';
 import 'detail_screen.dart';
+import 'stats_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -99,10 +100,34 @@ class _HomeScreenState extends State<HomeScreen> {
     final doneCount = _tasks.where((t) => t.done).length;
     final visible = _visibleTasks;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('StudyTasks'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-      ),
+    appBar: AppBar(
+        title: Row(
+      children: [
+        Image.asset(
+          'assets/images/logo.png',
+          height: 35,
+          width: 35,
+        ),
+        const SizedBox(width: 10),
+        const Text('StudyTasks'),
+  ],
+),
+      backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.bar_chart),
+          tooltip: 'Statistiques',
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => StatsScreen(tasks: _tasks),
+              ),
+            );
+          },
+        ),
+      ],
+    ),
       body: Column(
         children: [
           Padding(
