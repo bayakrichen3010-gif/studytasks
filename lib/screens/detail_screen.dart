@@ -31,8 +31,8 @@ class DetailScreen extends StatelessWidget {
                 height: 180,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    Container(height: 180, color: Colors.indigo.shade100),
+               errorBuilder: (_, _, _) =>
+                 Container(height: 180, color: Colors.indigo.shade100),
               ),
               Container(
                 margin: const EdgeInsets.all(8),

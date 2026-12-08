@@ -97,14 +97,24 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             const SizedBox(height: 16),
             const Text('Priorité',
                 style: TextStyle(fontWeight: FontWeight.bold)),
-            ...Priority.values.map(
-              (p) => RadioListTile<Priority>(
-                title: Text(p.name),
-                value: p,
-                groupValue: _priority,
-                onChanged: (v) => setState(() => _priority = v!),
-              ),
-            ),
+RadioGroup<Priority>(
+  groupValue: _priority,
+  onChanged: (Priority? value) {
+    if (value != null) {
+      setState(() {
+        _priority = value;
+      });
+    }
+  },
+  child: Column(
+    children: Priority.values.map(
+      (p) => RadioListTile<Priority>(
+        title: Text(p.name),
+        value: p,
+      ),
+    ).toList(),
+  ),
+),
             CheckboxListTile(
               title: const Text('Déjà terminée'),
               value: _done,
