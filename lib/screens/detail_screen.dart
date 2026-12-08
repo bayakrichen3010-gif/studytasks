@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/task.dart';
 
@@ -6,21 +8,64 @@ class DetailScreen extends StatelessWidget {
   final Task task;
   const DetailScreen({super.key, required this.task});
 
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
   Future<void> _openLink(BuildContext context) async {
+    if (task.link.isEmpty) {
+      _showMessage(context, 'Cette tâche n\'a pas de lien');
+      return;
+    }
     final uri = Uri.tryParse(task.link);
     if (uri == null || !await launchUrl(uri)) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Impossible d\'ouvrir le lien')),
-        );
+        _showMessage(context, 'Impossible d\'ouvrir le lien');
       }
+    }
+  }
+
+  Future<void> _share(BuildContext context) async {
+    final text = task.description.isEmpty
+        ? task.title
+        : '${task.title}\n${task.description}';
+    try {
+      await SharePlus.instance.share(
+        ShareParams(text: text, subject: task.title),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        _showMessage(context, 'Le partage n\'est pas disponible ici');
+      }
+    }
+  }
+
+  Future<void> _copyDescription(BuildContext context) async {
+    if (task.description.isEmpty) {
+      _showMessage(context, 'Aucune description à copier');
+      return;
+    }
+    await Clipboard.setData(ClipboardData(text: task.description));
+    if (context.mounted) {
+      _showMessage(context, 'Copié');
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(task.title)),
+      appBar: AppBar(
+        title: Text(task.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            tooltip: 'Partager',
+            onPressed: () => _share(context),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Stack(
@@ -31,8 +76,8 @@ class DetailScreen extends StatelessWidget {
                 height: 180,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    Container(height: 180, color: Colors.indigo.shade100),
+               errorBuilder: (_, _, _) =>
+                 Container(height: 180, color: Colors.indigo.shade100),
               ),
               Container(
                 margin: const EdgeInsets.all(8),
@@ -51,18 +96,35 @@ class DetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(task.description.isEmpty
-                    ? 'Aucune description'
-                    : task.description),
+                GestureDetector(
+                  onLongPress: () => _copyDescription(context),
+                  child: Text(task.description.isEmpty
+                      ? 'Aucune description'
+                      : task.description),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Appui long sur la description pour la copier',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
                 const SizedBox(height: 8),
                 Text(task.done ? 'Statut : terminée' : 'Statut : à faire'),
                 const SizedBox(height: 16),
-                if (task.link.isNotEmpty)
-                  ElevatedButton.icon(
-                    onPressed: () => _openLink(context),
-                    icon: const Icon(Icons.open_in_browser),
-                    label: const Text('Ouvrir le lien'),
-                  ),
+                Row(
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () => _openLink(context),
+                      icon: const Icon(Icons.open_in_browser),
+                      label: const Text('Ouvrir le lien'),
+                    ),
+                    const SizedBox(width: 12),
+                    OutlinedButton.icon(
+                      onPressed: () => _share(context),
+                      icon: const Icon(Icons.share),
+                      label: const Text('Partager'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
