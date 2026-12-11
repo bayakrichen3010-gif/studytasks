@@ -4,6 +4,7 @@ import '../widgets/task_card.dart';
 import 'add_task_screen.dart';
 import 'detail_screen.dart';
 import 'stats_screen.dart';
+import '../main.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -114,6 +115,13 @@ class _HomeScreenState extends State<HomeScreen> {
 ),
       backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       actions: [
+        IconButton(
+          icon: Icon(StudyTasksApp.isDark(context)
+              ? Icons.light_mode
+              : Icons.dark_mode),
+          tooltip: 'Changer de thème',
+          onPressed: () => StudyTasksApp.toggleTheme(context),
+        ),
         IconButton(
           icon: const Icon(Icons.bar_chart),
           tooltip: 'Statistiques',
